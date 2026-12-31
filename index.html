@@ -1,0 +1,21 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ISO</title>
+    <script>
+      // Apply saved theme before first paint.
+      try {
+        var p = JSON.parse(localStorage.getItem('iso.prefs') || '{}');
+        var d = p.mode ? p.mode === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+        document.documentElement.classList.toggle('dark', d);
+        document.documentElement.dataset.accent = p.accent || 'corporate';
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

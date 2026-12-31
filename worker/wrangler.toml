@@ -1,0 +1,30 @@
+name = "iso-file-api"
+main = "src/index.ts"
+compatibility_date = "2026-08-01"
+workers_dev = true
+
+[vars]
+# Firebase Project ID (not a secret) / Mã dự án Firebase
+FIREBASE_PROJECT_ID = "haic-iso"
+# Origins only (no path, no trailing slash), comma separated. VD: https://tenban.github.io
+ALLOWED_ORIGINS = "https://haic26.github.io,http://localhost:5173"
+# Default and maximum 25 (Workers KV value limit)
+MAX_UPLOAD_MB = "25"
+# The Worker refuses new uploads above this total (KV free plan stores 1 GB)
+STORAGE_CAP_GB = "0.9"
+
+# Create with: npx wrangler kv namespace create FILES   (then paste the id below)
+[[kv_namespaces]]
+binding = "FILES"
+id = "36d98d7734a0454aa24e47967f9de5d9"
+
+# Optional per-location rate limits. Remove these blocks if your account rejects them.
+[[ratelimits]]
+name = "PUBLIC_LIMITER"
+namespace_id = "1001"
+simple = { limit = 300, period = 60 }
+
+[[ratelimits]]
+name = "ADMIN_LIMITER"
+namespace_id = "1002"
+simple = { limit = 120, period = 60 }
